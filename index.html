@@ -3,108 +3,78 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Choto Noor - Clear Voice</title>
+<title>Amar Voice App</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Hind Siliguri,Arial}
-body{background:#FEF3C7;text-align:center;padding:12px}
-h1{font-size:28px} h1 span{color:#7C3AED}
-.cartoon{width:210px;height:210px;background:#fff;border-radius:50%;margin:12px auto;border:6px solid #A855F7;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.face{font-size:95px}
-.talking{animation:talk .5s infinite alternate}
-@keyframes talk{from{transform:scale(1)}to{transform:scale(1.05)}}
-#bigText{background:#fff;padding:18px;border-radius:18px;margin:12px;font-size:26px;line-height:1.6;font-weight:700;border:3px solid #FDE68A;min-height:100px;color:#111}
-#smallText{font-size:15px;color:#666;margin:6px}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.big{padding:16px;border:none;border-radius:18px;font-size:19px;font-weight:800;color:#fff}
-.mic{background:#DC2626;width:85px;height:85px;border-radius:50%;font-size:34px;border:4px solid #fff;margin:10px auto;display:block}
-.repeat{background:#111;color:#fff;padding:12px 20px;border-radius:20px;border:none;font-size:17px;font-weight:700;margin-top:10px}
+  body{font-family:sans-serif;background:#111;color:#fff;text-align:center;padding:20px}
+  .box{background:#222;padding:20px;border-radius:15px;max-width:450px;margin:auto}
+  input,textarea,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;font-size:16px;box-sizing:border-box}
+  button{background:#fff;color:#000;padding:14px;width:100%;border:none;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer}
+  audio{width:100%;margin-top:15px}
 </style>
 </head>
 <body>
-<h1>🌙 ছোট <span>নূর</span> - পরিষ্কার গলা</h1>
-<p>আস্তে আস্তে, ইস্পষ্ট কইরা শিখাইবো</p>
+  <h1>🎙️ Amar Voice App</h1>
+  <div class="box">
+    <p>API Key (কাউরে দেখাইও না)</p>
+    <input type="password" id="apiKey" placeholder="sk_... paste koro ekhane">
 
-<div class="cartoon" id="cartoon">
-<div class="face" id="face">🧕</div>
-<div><b>নূর বন্ধু</b><br>⭐ AI Teacher</div>
-</div>
+    <p>Ki bolbe?</p>
+    <textarea id="text" rows="4">Assalamu Alaikum, ami ekhon nijer website theke kotha boltesi.</textarea>
 
-<div id="bigText">আসসালামু আলাইকুম বন্ধু!<br>আমি নূর বন্ধু।<br>চলো আস্তে আস্তে শিখি।</div>
-<div id="smallText">নিচের বাটনে চাপ দাও, কানে শুনো + চোখে দেখো</div>
+    <p>Voice Select Koro</p>
+    <select id="voice">
+      <option value="JBFqnCBsd6RMkjVDRZzb">George - Chele</option>
+      <option value="21m00Tcm4TlvDq8ikWAM">Rachel - Meye</option>
+      <option value="AZnzlk1XvdvUeBnXmlld">Domi - Meye</option>
+      <option value="ErXwobaYiN019PkySvjV">Antoni - Chele</option>
+    </select>
 
-<button class="mic" onclick="listenAI()">🎤</button>
-
-<div class="btns">
-<button class="big" style="background:#7C3AED" onclick="playClear('chora')">🟣 ছড়া - আস্তে</button>
-<button class="big" style="background:#059669" onclick="playClear('sura')">🟢 সুরা - আস্তে</button>
-<button class="big" style="background:#D97706" onclick="playClear('dua')">🟡 দোয়া - আস্তে</button>
-<button class="big" style="background:#DB2777" onclick="playClear('golpo')">🔴 গল্প - আস্তে</button>
-</div>
-
-<button class="repeat" onclick="repeatLast()">🔁 আবার কও - নূর বন্ধু</button>
+    <button onclick="makeVoice()">Voice Banao ▶️</button>
+    <p id="status"></p>
+    <audio id="player" controls style="display:none"></audio>
+  </div>
 
 <script>
-let lastText="";
-let lastDisplay="";
-let voices=[];
+async function makeVoice(){
+  const key = document.getElementById('apiKey').value.trim();
+  const text = document.getElementById('text').value.trim();
+  const voiceId = document.getElementById('voice').value;
+  const status = document.getElementById('status');
+  const player = document.getElementById('player');
 
-function loadVoices(){ voices = window.speechSynthesis.getVoices(); }
-window.speechSynthesis.onvoiceschanged = loadVoices; loadVoices();
+  if(!key){ alert("Age API Key dao bhai!"); return; }
+  if(!text){ alert("Age lekho ki bolbe!"); return; }
 
-function speakClear(text, display){
-  lastText = text; lastDisplay = display;
-  document.getElementById('bigText').innerHTML = display;
-  document.getElementById('cartoon').classList.add('talking');
-  window.speechSynthesis.cancel();
-  let u = new SpeechSynthesisUtterance(text);
-  // সবচেয়ে পরিষ্কার বাংলা গলা খোঁজা
-  let bn = voices.find(v=>v.lang.includes('bn')) || voices.find(v=>v.lang.includes('hi')) || voices[0];
-  if(bn) u.voice = bn;
-  u.lang = 'bn-BD';
-  u.rate = 0.70; // একদম আস্তে
-  u.pitch = 1.0; // স্বাভাবিক গলা, চিকন না
-  u.volume = 1.0;
-  u.onend = ()=>{ document.getElementById('cartoon').classList.remove('talking'); };
-  window.speechSynthesis.speak(u);
-}
+  status.innerText = "Banano hocche... ektu daraw ⏳";
+  try{
+    const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
+      method: "POST",
+      headers: {
+        "xi-api-key": key,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        text: text,
+        model_id: "eleven_multilingual_v2",
+        output_format: "mp3_44100_128"
+      })
+    });
 
-function playClear(type){
-  if(type=='chora') speakClear(
-    "চলো বন্ধু। আস্তে আস্তে ছড়া কই। আয়। আয়। চাঁদ মামা। টিপ দিয়ে যা। আমার লগে লগে কও। আয়। আয়। চাঁদ মামা।",
-    "আয়... আয়...<br>চাঁদ মামা...<br>টিপ দিয়ে যা..."
-  );
-  if(type=='sura') speakClear(
-    "চলো বন্ধু। সুরা ইখলাস শিখি। আস্তে আস্তে কও। কুল। হুয়াল্লাহু। আহাদ। আবার কও। কুল। হুয়াল্লাহু। আহাদ।",
-    "কুল...<br>হুয়াল্লাহু...<br>আহাদ..."
-  );
-  if(type=='dua') speakClear(
-    "চলো বন্ধু। খাওয়ার দোয়া শিখি। বিসমিল্লাহি। ওয়া আলা। বারাকাতিল্লাহ। আবার কও বন্ধু। বিসমিল্লাহি।",
-    "বিসমিল্লাহি...<br>ওয়া আলা...<br>বারাকাতিল্লাহ..."
-  );
-  if(type=='golpo') speakClear(
-    "শুনো বন্ধু। একটা ছোট পাখি ছিলো। পাখিটা আল্লাহরে অনেক ভালোবাসতো। তুমিও আল্লাহরে ভালোবাসবা তো বন্ধু?",
-    "একটা ছোট পাখি ছিলো...<br>পাখিটা আল্লাহরে ভালোবাসতো..."
-  );
-}
+    if(!res.ok){
+      const err = await res.text();
+      status.innerText = "Vul hoise! Key ta thik ache kina dekho. " + err;
+      return;
+    }
 
-function repeatLast(){
-  if(lastText) speakClear(lastText, lastDisplay);
-  else speakClear("আমি নূর বন্ধু। আস্তে আস্তে শিখাইবো।", "আমি নূর বন্ধু।<br>আস্তে আস্তে শিখাইবো।");
-}
-
-function listenAI(){
-  let SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR){ alert("Chrome দিয়া খুলো ভাই"); return; }
-  let rec = new SR(); rec.lang='bn-BD'; rec.start();
-  document.getElementById('bigText').innerHTML="🎧 আমি শুনতেছি...<br>কও বন্ধু!";
-  rec.onresult=(e)=>{
-    let t=e.results[0][0].transcript;
-    if(t.includes("ছড়া")) playClear('chora');
-    else if(t.includes("সুরা")) playClear('sura');
-    else if(t.includes("দোয়া")||t.includes("দোয়া")) playClear('dua');
-    else if(t.includes("গল্প")) playClear('golpo');
-    else speakClear("আমি বুঝছি বন্ধু। তুমি ছড়া চাও? নাকি সুরা চাও? আবার আস্তে কও।", "আমি বুঝছি বন্ধু!<br>ছড়া চাও? সুরা চাও?");
-  };
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    player.src = url;
+    player.style.display = "block";
+    player.play();
+    status.innerText = "Hoiya geche! ✅ Niche play koro";
+  }catch(e){
+    status.innerText = "Internet problem: " + e.message;
+  }
 }
 </script>
 </body>
