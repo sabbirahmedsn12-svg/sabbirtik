@@ -4,152 +4,217 @@
 <title>NoorTik</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
-body{background:#fff;color:#000}
-.box{padding:24px;max-width:400px;margin:auto}
-.logo{font-size:48px;font-weight:900;text-align:center;margin-top:55px}.logo span{color:#fe2c55}
-.sub{text-align:center;opacity:.6;margin:8px 0 25px}
-input{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:12px;font-size:15px;outline:none}
-.btn{width:100%;padding:14px;background:#fe2c55;color:#fff;border:none;border-radius:12px;font-weight:700;margin-top:10px;cursor:pointer}
-.btn-black{width:100%;padding:14px;background:#000;color:#fff;border:none;border-radius:12px;font-weight:700;margin-top:10px;cursor:pointer}
-.btn-g{width:100%;padding:14px;background:#fff;border:1px solid #ddd;border-radius:12px;margin-top:10px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
-.msg{text-align:center;margin-top:12px;font-size:14px}
-/* HOME - TikTok Idea + তোমার Design */
-#homePage{display:none;height:100vh;position:relative;overflow:hidden;background:#000;color:#fff}
-.bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900') center/cover}
-.bg video{width:100%;height:100%;object-fit:cover}
-.topBar{position:absolute;top:12px;width:100%;text-align:center;font-size:16px;font-weight:600;z-index:5;text-shadow:0 2px 8px #000}
-.topBar b{border-bottom:2px solid #fff;padding-bottom:2px}
-.topIcons{position:absolute;top:10px;right:10px;z-index:6;display:flex;gap:8px}
-.topIcons div{width:36px;height:36px;background:rgba(0,0,0,.45);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer}
-/* তোমার কাঁচের বাটন */
+body{background:#000;color:#fff}
+#homePage{height:100vh;position:relative;overflow:hidden;background:#000}
+.bg{position:absolute;inset:0;background:#111;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;line-height:1.6}
+.bg video,.bg img{width:100%;height:100%;object-fit:cover}
+.topBar{position:absolute;top:14px;width:100%;text-align:center;font-size:16px;font-weight:600;z-index:5}
+.topBar span{cursor:pointer;opacity:.6;padding:0 6px}.topBar span.on{opacity:1;border-bottom:2px solid #fff;padding-bottom:2px}
 .right{position:absolute;right:12px;bottom:170px;display:flex;flex-direction:column;gap:12px;z-index:5}
 .glass{width:76px;padding:14px 6px 10px;background:rgba(255,255,255,.18);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.25);border-radius:16px;text-align:center;cursor:pointer}
 .glass .e{font-size:32px}.glass b{font-size:13px;display:block;margin-top:4px}.glass small{font-size:12px;opacity:.9}
 .userInfo{position:absolute;left:12px;bottom:115px;z-index:5;right:100px}
-.userInfo h3{font-size:18px;text-shadow:0 2px 6px #000}
-.userInfo p{font-size:13px;margin-top:5px;line-height:1.4;text-shadow:0 1px 5px #000}
+.userInfo h3{font-size:18px}.userInfo p{font-size:13px;margin-top:5px;line-height:1.4}
 .music{position:absolute;left:12px;bottom:95px;font-size:12px;z-index:5}
-.bottom{position:absolute;bottom:0;width:100%;height:88px;background:rgba(0,0,0,.55);backdrop-filter:blur(12px);display:flex;justify-content:space-around;align-items:flex-start;padding-top:10px;z-index:10}
+.bottom{position:absolute;bottom:0;width:100%;height:88px;background:rgba(0,0,0,.6);backdrop-filter:blur(12px);display:flex;justify-content:space-around;align-items:flex-start;padding-top:10px;z-index:10}
 .bottom div{text-align:center;cursor:pointer;font-size:24px}.bottom small{display:block;font-size:12px;margin-top:2px}
 .plus{width:52px;height:36px;background:#fff;color:#000;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;margin-top:2px}
 .sheet{display:none;position:absolute;bottom:0;width:100%;height:72vh;background:#fff;color:#000;border-radius:18px 18px 0 0;z-index:30;flex-direction:column}
 .sheet.on{display:flex}.sTop{padding:13px;text-align:center;font-weight:700;border-bottom:1px solid #eee}
 .cList{flex:1;padding:12px;overflow:auto}.row{display:flex;gap:8px;padding:10px;border-bottom:1px solid #eee;align-items:center}
 .inRow{display:flex;gap:8px;padding:10px}.inRow input{flex:1;background:#f5f5f5;border:none;padding:10px;border-radius:20px}.inRow button{background:#fe2c55;color:#fff;border:none;padding:10px 16px;border-radius:20px}
+.page{display:none;max-width:400px;margin:auto;padding:16px;background:#fff;color:#000;min-height:100vh}
+.btn{width:100%;padding:14px;background:#fe2c55;color:#fff;border:none;border-radius:12px;font-weight:700;margin-top:10px;cursor:pointer}
+.btn2{width:100%;padding:14px;background:#000;color:#fff;border:none;border-radius:12px;font-weight:700;margin-top:10px;cursor:pointer}
+input,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:12px;font-size:15px;outline:none}
 </style></head><body>
 
-<!-- LOGIN - Gmail থাকবো -->
-<div class="box" id="loginBox">
-<div class="logo">Noor<span>Tik</span></div><p class="sub">সিলেটের নিজের TikTok ☕</p>
-<input id="email" type="email" placeholder="Gmail দাও - example@gmail.com"><input id="pass" type="password" placeholder="Password দাও">
-<button class="btn" onclick="doSignup()">Sign Up - নতুন Account বানাও</button><button class="btn-black" onclick="doLogin()">Sign In - Login করো</button>
-<div style="text-align:center;margin:14px 0;opacity:.5">— অথবা —</div>
-<button class="btn-g" onclick="googleLogin()">G Google দিয়া Auto Sign In</button>
-<p class="msg" id="msg"></p><p id="myID" style="text-align:center;font-size:12px;color:#fe2c55;font-weight:700"></p>
-</div>
-
-<!-- HOME - TikTok Idea + তোমার Button -->
+<!-- HOME -->
 <div id="homePage">
-<div class="bg" id="mainBg"><video id="mainVideo" controls playsinline style="display:none"></video></div>
-<div class="topBar">STEM | Community | Following | <b>For You</b></div>
-<div class="topIcons"><div onclick="openInbox()">💬</div><div onclick="openCall()">📞</div><div onclick="openSettings()">⚙️</div></div>
+<div class="bg" id="mainBg">কোনো ভিডিও নাই এখনো<br>নিচে + চাপ দিয়া Upload করো</div>
+<div class="topBar"><span id="tabFollowing" onclick="switchTab('following')">Following</span> | <span id="tabForYou" class="on" onclick="switchTab('foryou')">For You</span></div>
 <div class="right">
-<div class="glass" onclick="doLike()"><div class="e">☕</div><b id="likeCount">12.4K</b><small>Love</small></div>
-<div class="glass" onclick="openComment()"><div class="e">🧺</div><b id="cCount">1.2K</b><small>Comment</small></div>
-<div class="glass" onclick="doShare()"><div class="e">🚗</div><b>842</b><small>Share</small></div>
+<div class="glass" onclick="doLike()"><div class="e">☕</div><b id="likeCount">0</b><small>Love</small></div>
+<div class="glass" onclick="openComment()"><div class="e">🧺</div><b id="cCount">0</b><small>Comment</small></div>
+<div class="glass" onclick="doShare()"><div class="e">🚗</div><b id="shareCount">0</b><small>Share</small></div>
 <div class="glass" onclick="doFollow()"><div class="e" id="followIcon">➕</div><small>Follow</small></div>
-<div class="glass" onclick="openProfilePage()"><div class="e">🪞</div><small>Profile</small></div>
 </div>
-<div class="userInfo"><h3 id="homeName">@anjana.sylhet</h3><p id="homeCap">Morning tea in the village 🌿 misty morning in Sylhet 🌧️<br>#Sylhet #VillageLife</p></div>
-<div class="music">🎵 <span id="musicName">Original sound - anjana.sylhet</span></div>
-<div class="sheet" id="commentSheet"><div class="sTop">Comments <span style="float:right;cursor:pointer" onclick="closeAll()">✕</span></div><div class="cList" id="cList"></div><div class="inRow"><input id="cIn" placeholder="কমেন্ট লিখো... 😍"><button onclick="sendComment()">Send</button></div></div>
+<div class="userInfo"><h3 id="homeName">@you</h3><p id="homeCap">এখনো কিছু Upload হয় নাই</p></div>
+<div class="music">🎵 <span id="musicName">No sound</span></div>
+<div class="sheet" id="commentSheet"><div class="sTop">Comments <span style="float:right;cursor:pointer" onclick="closeAll()">✕</span></div><div class="cList" id="cList"></div><div class="inRow"><input id="cIn" placeholder="কমেন্ট লিখো..."><button onclick="sendComment()">Send</button></div></div>
 <div class="bottom">
-<div onclick="showHome()">🏠<small>Home</small></div>
-<div onclick="openInbox()">👥<small>Friends</small></div>
+<div onclick="goHome()">🏠<small>Home</small></div>
+<div onclick="openFriends()">👥<small>Friends</small></div>
 <div onclick="openUpload()"><div class="plus">+</div></div>
 <div onclick="openInbox()">🕊️<small>Inbox</small></div>
-<div onclick="openProfilePage()">🪞<small>Profile</small></div>
+<div onclick="onProfileClick()">🪞<small>Profile</small></div>
 </div>
 </div>
-<!-- PROFILE -->
-<div id="profilePage" style="display:none;max-width:400px;margin:auto;padding:16px">
-<div style="display:flex;justify-content:space-between"><div style="font-size:22px;cursor:pointer" onclick="showHome()">‹</div><b id="pNameTop">@user</b><div style="font-size:22px;cursor:pointer" onclick="openSettings()">⚙️</div></div>
-<div id="pAv" style="width:95px;height:95px;border-radius:50%;background:linear-gradient(45deg,#fe2c55,#25F4EE);color:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;margin:15px auto;overflow:hidden">🙂</div>
-<h2 style="text-align:center" id="pName">User</h2><p style="text-align:center;opacity:.6" id="pEmail"></p><p style="text-align:center;font-size:12px;color:#fe2c55" id="pID"></p>
-<div style="display:flex;justify-content:center;gap:25px;margin:12px;text-align:center"><div><b>22</b><br><small>Following</small></div><div><b>151</b><br><small>Followers</small></div><div><b>670</b><br><small>Likes</small></div></div>
-<div style="display:flex;justify-content:center;gap:10px"><button style="padding:10px 18px;border:1px solid #ddd;border-radius:8px;background:#fff;font-weight:700">+ Add bio</button><button onclick="doShare()" style="padding:10px 18px;border:1px solid #ddd;border-radius:8px;background:#fff;font-weight:700">Share Profile</button></div>
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:12px"><div style="height:130px;background:#eee;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:26px">☕ ▶️ 1.2K</div><div style="height:130px;background:#eee;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:26px">🌿 ▶️ 856</div><div style="height:130px;background:#eee;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:26px">🏔️ ▶️ 2.1K</div></div>
-<button onclick="doLogout()" style="width:100%;padding:14px;background:#000;color:#fff;border:none;border-radius:12px;font-weight:700;margin-top:14px">Logout</button>
+
+<!-- LOGIN - Profile এ চাপ দিলে আগে এইটা -->
+<div id="loginModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;align-items:center;justify-content:center">
+<div style="background:#fff;color:#000;width:90%;max-width:340px;border-radius:16px;padding:20px;text-align:center">
+<h2>Noor<span style="color:#fe2c55">Tik</span></h2><p style="opacity:.6;margin:8px 0">Profile দেখতে Login করো</p>
+<input id="gmailInput" placeholder="Gmail দাও - example@gmail.com" type="email">
+<button class="btn" onclick="doGmailLogin()">G Gmail দিয়ে Login করুন</button>
+<button class="btn2" onclick="closeLogin()">পরে করবো</button>
+</div>
+</div>
+
+<!-- PROFILE - Login এর আগে Hide -->
+<div id="profilePage" class="page">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:28px;cursor:pointer" onclick="goHome()">‹</div><b id="pTopName">@you</b><div style="font-size:22px;cursor:pointer" onclick="openSettings()">⚙️</div></div>
+<div style="width:90px;height:90px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;font-size:38px;margin:15px auto">🙂</div>
+<h2 style="text-align:center" id="pName">@you</h2><p style="text-align:center;opacity:.6;font-size:13px" id="pEmail"></p>
+<div style="display:flex;justify-content:center;gap:30px;margin:14px;text-align:center"><div><b id="pFollow">0</b><br><small>Following</small></div><div><b id="pFollowers">0</b><br><small>Followers</small></div><div><b id="pLikes">0</b><br><small>Likes</small></div></div>
+<div style="display:flex;gap:10px;justify-content:center"><button onclick="alert('Edit Profile - পরে')" style="padding:10px 16px;border:1px solid #ddd;border-radius:8px;background:#fff;font-weight:700">Edit Profile</button><button onclick="doShare()" style="padding:10px 16px;border:1px solid #ddd;border-radius:8px;background:#fff;font-weight:700">Share Profile</button></div>
+<div id="myVideos" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:12px"></div>
+<p id="noVideoText" style="text-align:center;opacity:.6;margin-top:20px">এখনো কোনো ভিডিও নাই<br>নিচে + চাপ দিয়া Upload করো</p>
+<button class="btn2" onclick="doLogout()">Logout</button>
 </div>
 
 <!-- SETTINGS -->
-<div id="settingsPage" style="display:none;max-width:400px;margin:auto;padding:16px">
-<div style="display:flex;justify-content:space-between"><div style="font-size:22px;cursor:pointer" onclick="goBackFromSettings()">‹</div><h3>Settings ⚙️</h3><div></div></div>
-<div onclick="alert('ID: '+(auth.currentUser?auth.currentUser.uid:''))" style="display:flex;justify-content:space-between;padding:14px 4px;border-bottom:1px solid #eee;cursor:pointer">👤 My ID - কখনো হারাইতো না <span>›</span></div>
-<div onclick="alert('Gmail: '+(auth.currentUser?auth.currentUser.email:''))" style="display:flex;justify-content:space-between;padding:14px 4px;border-bottom:1px solid #eee;cursor:pointer">📧 Account / Gmail <span>›</span></div>
-<div onclick="alert('Privacy ON ✅')" style="display:flex;justify-content:space-between;padding:14px 4px;border-bottom:1px solid #eee">🔒 Privacy <span>›</span></div>
-<button onclick="doLogout()" style="width:100%;padding:14px;background:#000;color:#fff;border:none;border-radius:12px;font-weight:700;margin-top:14px">Logout</button>
+<div id="settingsPage" class="page">
+<div style="display:flex;gap:10px;align-items:center"><div style="font-size:28px;cursor:pointer" onclick="backFromSettings()">‹</div><h3>Settings ⚙️</h3></div>
+<div onclick="alert('Gmail: '+(localStorage.getItem('myGmail')||''))" style="display:flex;justify-content:space-between;padding:14px 4px;border-bottom:1px solid #eee;cursor:pointer">📧 Account / Gmail <span>›</span></div>
+<div onclick="alert('Privacy ON ✅')" style="display:flex;justify-content:space-between;padding:14px 4px;border-bottom:1px solid #eee;cursor:pointer">🔒 Privacy <span>›</span></div>
+<div onclick="alert('Notification ON ✅')" style="display:flex;justify-content:space-between;padding:14px 4px;border-bottom:1px solid #eee;cursor:pointer">🔔 Notification <span>›</span></div>
+<div onclick="alert('Language: বাংলা')" style="display:flex;justify-content:space-between;padding:14px 4px;border-bottom:1px solid #eee;cursor:pointer">🌐 Language <span>›</span></div>
+<button class="btn2" onclick="doLogout()">Logout</button>
 </div>
 
-<!-- INBOX / CHAT / CALL - Home এর ভিতরে বসবো, তাই JS দিয়া Home এ যুক্ত করমু -->
-<div id="extraSheets" style="display:none"></div>
-
-<!-- UPLOAD -->
-<div id="uploadPage" style="display:none;position:fixed;inset:0;background:#fff;z-index:100;padding:16px;overflow:auto">
-<h2>📤 Upload করো</h2><p style="opacity:.6;font-size:13px">ভিডিও / ফটো + গজল + Title + Hashtag</p>
-<input type="file" id="fileIn" accept="video/*,image/*" onchange="previewFile()" style="width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:12px">
-<div id="previewBox" style="margin:8px 0"></div>
-<textarea id="titleIn" placeholder="Title লিখো... Morning tea 🌿😍" style="width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:12px"></textarea>
-<input id="hashIn" placeholder="#Hashtag #Sylhet #VillageLife" style="width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:12px">
-<p style="font-weight:700;margin-top:8px">🎵 গজল বাছো:</p>
-<div><span class="chip on" onclick="pickMusic(this,'Original sound')" style="display:inline-block;padding:6px 12px;background:#fe2c55;color:#fff;border-radius:20px;font-size:12px;margin:3px;cursor:pointer">Original sound</span>
-<span class="chip" onclick="pickMusic(this,'গজল - তুমি রহমান')" style="display:inline-block;padding:6px 12px;background:#f0f0f0;border-radius:20px;font-size:12px;margin:3px;cursor:pointer">গজল - তুমি রহমান</span>
-<span class="chip" onclick="pickMusic(this,'গজল - মদিনার গোলাপ')" style="display:inline-block;padding:6px 12px;background:#f0f0f0;border-radius:20px;font-size:12px;margin:3px;cursor:pointer">গজল - মদিনার গোলাপ</span>
-<span class="chip" onclick="pickMusic(this,'Sylheti Folk')" style="display:inline-block;padding:6px 12px;background:#f0f0f0;border-radius:20px;font-size:12px;margin:3px;cursor:pointer">Sylheti Folk</span></div>
-<p>Emoji: <span onclick="addEmoji('😍')" style="cursor:pointer;font-size:18px">😍</span> <span onclick="addEmoji('🌿')" style="cursor:pointer;font-size:18px">🌿</span> <span onclick="addEmoji('☕')" style="cursor:pointer;font-size:18px">☕</span> <span onclick="addEmoji('❤️')" style="cursor:pointer;font-size:18px">❤️</span></p>
-<button onclick="doRealUpload()" style="width:100%;padding:14px;background:#fe2c55;color:#fff;border:none;border-radius:12px;font-weight:700">✅ Upload করো - Home এ দেখাইবো</button>
-<button onclick="closeUpload()" style="width:100%;padding:14px;background:#000;color:#fff;border:none;border-radius:12px;font-weight:700;margin-top:10px">বন্ধ করো</button>
+<!-- FRIENDS -->
+<div id="friendsPage" class="page">
+<div style="display:flex;gap:10px;align-items:center"><div style="font-size:28px;cursor:pointer" onclick="goHome()">‹</div><h3>Friends 👥</h3></div>
+<p id="friendsText" style="text-align:center;opacity:.6;margin-top:40px">এখনো কাউরে Follow করো নাই</p>
+<button class="btn" onclick="goHome()">For You দেখো</button>
 </div>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getDatabase, ref, set, push, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-const firebaseConfig = { apiKey: "AIzaSyAqjh0wVy12bg8ZqOExgd23nKz1bMsLpo8", authDomain: "noortik-fb633.firebaseapp.com", databaseURL: "https://noortik-fb633-default-rtdb.firebaseio.com", projectId: "noortik-fb633", storageBucket: "noortik-fb633.firebasestorage.app", messagingSenderId: "634756583073", appId: "1:634756583073:web:390cb8b669409c55302ae0", measurementId: "G-C9XJEXPQ3P" };
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app); const db = getDatabase(app);
-const provider = new GoogleAuthProvider(); provider.setCustomParameters({ prompt: 'select_account' });
-let myMusic='Original sound'; let myFileData=null; let myFileType='image';
-function showMsg(t){ document.getElementById('msg').innerText=t; }
-async function saveUser(user){ await set(ref(db,'users/'+user.uid),{ uid:user.uid, email:user.email, name:user.displayName||user.email.split('@')[0], photo:user.photoURL||'', createdAt:Date.now() }); document.getElementById('myID').innerText='তোমার ID: '+user.uid; }
-window.doSignup = async () => { let e=document.getElementById('email').value.trim(), p=document.getElementById('pass').value; if(!e||!p) return showMsg('Gmail + Password দাও'); if(p.length<6) return showMsg('Password ৬ অক্ষরের হইতে হইবো'); try{ let r=await createUserWithEmailAndPassword(auth,e,p); await saveUser(r.user); showMsg('নতুন ID হইছে ✅'); }catch(err){ showMsg(err.message); } };
-window.doLogin = async () => { let e=document.getElementById('email').value.trim(), p=document.getElementById('pass').value; try{ let r=await signInWithEmailAndPassword(auth,e,p); await saveUser(r.user); }catch(err){ showMsg('ভুল Gmail / Password ❌'); } };
-window.googleLogin = async () => { try{ let r=await signInWithPopup(auth,provider); await saveUser(r.user); }catch(err){ showMsg(err.message); } };
-window.doLogout = async () => { await signOut(auth); };
-window.showHome = () => { document.getElementById('loginBox').style.display='none'; document.getElementById('homePage').style.display='block'; document.getElementById('profilePage').style.display='none'; document.getElementById('settingsPage').style.display='none'; document.getElementById('uploadPage').style.display='none'; };
-window.openProfilePage = () => { closeAll(); document.getElementById('homePage').style.display='none'; document.getElementById('profilePage').style.display='block'; let u=auth.currentUser; if(u){ document.getElementById('pName').innerText=u.displayName||u.email.split('@')[0]; document.getElementById('pNameTop').innerText='@'+(u.displayName||u.email.split('@')[0]); document.getElementById('pEmail').innerText=u.email; document.getElementById('pID').innerText='ID: '+u.uid; if(u.photoURL) document.getElementById('pAv').innerHTML='<img src="'+u.photoURL+'" style="width:100%;height:100%;object-fit:cover">'; } };
-window.openSettings = () => { document.getElementById('homePage').style.display='none'; document.getElementById('profilePage').style.display='none'; document.getElementById('settingsPage').style.display='block'; };
-window.goBackFromSettings = () => { document.getElementById('settingsPage').style.display='none'; document.getElementById('homePage').style.display='block'; };
-onAuthStateChanged(auth,(user)=>{ if(user){ showHome(); document.getElementById('homeName').innerText='@'+(user.displayName||user.email.split('@')[0]); loadFeed(); } else { document.getElementById('loginBox').style.display='block'; document.getElementById('homePage').style.display='none'; document.getElementById('profilePage').style.display='none'; document.getElementById('settingsPage').style.display='none'; } });
-function loadFeed(){ onValue(ref(db,'videos'),(snap)=>{ let v=snap.val(); if(!v) return; let arr=Object.values(v); let last=arr[arr.length-1]; document.getElementById('homeCap').innerText=last.title+'\n'+last.hashtags; document.getElementById('musicName').innerText=last.music; document.getElementById('homeName').innerText='@'+last.userName; if(last.file){ let vid=document.getElementById('mainVideo'); if(last.type==='video'){ vid.src=last.file; vid.style.display='block'; vid.play(); } else { document.getElementById('mainBg').style.backgroundImage="url('"+last.file+"')"; } } }); }
-window.pickMusic=(el,name)=>{ document.querySelectorAll('.chip').forEach(c=>{c.style.background='#f0f0f0';c.style.color='#000'}); el.style.background='#fe2c55'; el.style.color='#fff'; myMusic=name; };
-window.addEmoji=(e)=>{ document.getElementById('titleIn').value+=e; };
-window.previewFile=()=>{ let f=document.getElementById('fileIn').files[0]; if(!f) return; let r=new FileReader(); r.onload=(e)=>{ myFileData=e.target.result; myFileType=f.type.startsWith('video')?'video':'image'; document.getElementById('previewBox').innerHTML = myFileType==='video' ? '<video src="'+myFileData+'" controls style="width:100%;border-radius:12px"></video>' : '<img src="'+myFileData+'" style="width:100%;border-radius:12px">'; }; r.readAsDataURL(f); };
-window.doRealUpload=async()=>{ let u=auth.currentUser; if(!u) return alert('আগে Gmail Login করো'); let title=document.getElementById('titleIn').value||'NoorTik Video'; let hash=document.getElementById('hashIn').value||'#NoorTik'; if(!myFileData) return alert('আগে ভিডিও / ফটো বাছো'); await push(ref(db,'videos'),{ uid:u.uid, userName:u.displayName||u.email.split('@')[0], title, hashtags:hash, music:myMusic, file:myFileData, type:myFileType, createdAt:Date.now(), likes:0 }); alert('Upload হইছে ✅ Home এ দেখাইতেছে'); closeUpload(); loadFeed(); };
-// তোমার Button - ☕ 🧺 🚗
+<!-- INBOX -->
+<div id="inboxPage" class="page">
+<div style="display:flex;gap:10px;align-items:center"><div style="font-size:28px;cursor:pointer" onclick="goHome()">‹</div><h3>Inbox 💬</h3></div>
+<p style="text-align:center;opacity:.6;margin-top:40px">এখনো কোনো মেসেজ নাই</p>
+<button class="btn" onclick="openFriends()">Friends দেখো</button>
+</div>
+<!-- UPLOAD - ক্যামেরা অটো ওপেন -->
+<div id="uploadPage" style="display:none;position:fixed;inset:0;background:#000;color:#fff;z-index:100;overflow:hidden">
+<div id="upStep1">
+<div style="display:flex;justify-content:space-between;padding:14px;position:relative;z-index:5"><div style="font-size:26px;cursor:pointer" onclick="closeUpload()">✕</div><div onclick="openSoundPicker()" style="background:#333;padding:8px 16px;border-radius:20px">🎵 <span id="soundName">Add sound</span></div><div style="font-size:24px" onclick="switchCamera()">🔄</div></div>
+
+<!-- ক্যামেরা ভিউ - অটো ওপেন -->
+<video id="camView" autoplay playsinline muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video>
+<div id="camMsg" style="position:absolute;top:70px;width:100%;text-align:center;font-size:13px;opacity:.8">ক্যামেরা চালু হইতেছে...</div>
+<div id="recDot" style="display:none;position:absolute;top:70px;left:50%;transform:translateX(-50%);background:red;color:#fff;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700">● REC 00:00</div>
+
+<!-- সাউন্ড পিকার -->
+<div id="soundPicker" style="display:none;position:absolute;bottom:0;left:0;right:0;background:#fff;color:#000;border-radius:18px 18px 0 0;padding:14px;z-index:20">
+<h3>🎵 Sound বাছো</h3>
+<div onclick="chooseSound('Original sound')" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer">🔊 Original sound</div>
+<div onclick="chooseSound('গজল - তুমি রহমান')" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer">🎵 গজল - তুমি রহমান</div>
+<div onclick="chooseSound('গজল - মদিনার গোলাপ')" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer">🎵 গজল - মদিনার গোলাপ</div>
+<div onclick="chooseSound('গজল - নবী নবী')" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer">🎵 গজল - নবী নবী</div>
+<div style="padding:12px"><input type="file" id="musicFile" accept="audio/*" onchange="customSound(this)" style="border:none;padding:0"> <small>নিজের গজল / গান দাও</small></div>
+<button onclick="closeSoundPicker()" style="width:100%;padding:12px;background:#000;color:#fff;border:none;border-radius:10px;font-weight:700">বন্ধ করো</button>
+</div>
+
+<!-- নিচের বাটন - সব কাজ করে -->
+<div style="position:absolute;bottom:130px;width:100%;text-align:center;z-index:5"><span onclick="setDur(this,'10m')" style="padding:6px;cursor:pointer">10m</span><span onclick="setDur(this,'60s')" style="padding:6px;cursor:pointer">60s</span><span onclick="setDur(this,'15s')" style="padding:6px;cursor:pointer">15s</span><span id="durPHOTO" onclick="setDur(this,'PHOTO')" style="background:#fff;color:#000;padding:6px 12px;border-radius:20px;font-weight:700;cursor:pointer">PHOTO</span><span onclick="setDur(this,'TEXT')" style="padding:6px;cursor:pointer">TEXT</span></div>
+<p style="position:absolute;bottom:105px;width:100%;text-align:center;font-size:12px;opacity:.8;z-index:5">👆 ১ বার চাপ = ফটো &nbsp;|&nbsp; চাইপা ধরো = ভিডিও</p>
+<div style="position:absolute;bottom:40px;width:100%;display:flex;justify-content:center;align-items:center;gap:18px;z-index:5">
+<img id="thumb1" onclick="openGallery()" style="width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #fff;display:none">
+<!-- গোল সাদা বাটন -->
+<div id="shutter" style="width:76px;height:76px;background:#fff;border-radius:50%;outline:4px solid #fff;outline-offset:4px;cursor:pointer;touch-action:none"></div>
+<div style="width:56px;height:56px"></div>
+</div>
+<div style="position:absolute;bottom:8px;width:100%;display:flex;justify-content:center;gap:30px;z-index:5"><b onclick="showCamMode()">CAMERA</b><span style="opacity:.6;cursor:pointer" onclick="openGallery()">CREATE</span><span style="opacity:.6;cursor:pointer" onclick="openGallery()">📁 Gallery</span></div>
+<input type="file" id="camFile" accept="video/*,image/*" style="display:none" onchange="afterPick(this)">
+</div>
+
+<div id="upStep2" style="display:none;background:#fff;color:#000;height:100%;overflow:auto">
+<div style="display:flex;justify-content:space-between;padding:14px"><div style="font-size:26px" onclick="backToCam()">✕</div><b>Recents ⌄</b><div style="background:#eee;padding:6px 12px;border-radius:20px">✔ Select</div></div>
+<div style="display:flex;justify-content:space-around;border-bottom:1px solid #eee;padding-bottom:10px"><b style="border-bottom:3px solid #000">All</b><span style="opacity:.6">Videos</span><span style="opacity:.6">Photos</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:2px"><div onclick="document.getElementById('camFile').click()" style="height:160px;background:#f5f5f5;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#000"><div style="font-size:36px">+</div><b>Add more</b></div><div id="galPreview" style="height:160px;background:#eee;display:flex;align-items:center;justify-content:center;color:#000">কোনো ফটো / ভিডিও নাই</div></div>
+</div>
+
+<div id="upStep3" style="display:none;height:100%;background:#000">
+<div style="display:flex;justify-content:space-between;padding:12px"><div style="font-size:24px" onclick="backToGallery()">‹</div><div style="background:#333;padding:8px 14px;border-radius:20px">🎵 <span id="soundName2">Add sound</span> | ✕</div><div style="font-size:24px">⚙️</div></div>
+<div id="editPreview" style="height:75%;display:flex;align-items:center;justify-content:center;background:#222"></div>
+<div style="position:absolute;bottom:0;width:100%;display:flex;gap:10px;padding:12px"><button style="flex:1;padding:14px;border:none;border-radius:25px;background:#fff;color:#000;font-weight:700" onclick="alert('Your Story - পরে')">👤 Your Story</button><button onclick="goToPost()" style="flex:1;padding:14px;border:none;border-radius:25px;background:#fe2c55;color:#fff;font-weight:700">Next</button></div>
+</div>
+
+<div id="upStep4" style="display:none;background:#fff;color:#000;height:100%;overflow:auto;padding:14px">
+<div style="display:flex;gap:10px"><div style="font-size:24px" onclick="backToEdit()">‹</div><textarea id="finalDesc" placeholder="Add description..." style="flex:1;border:none;outline:none;font-size:15px;resize:none;height:80px"></textarea><div id="postPreview" style="width:110px;height:150px;background:#eee;border-radius:10px;overflow:hidden;position:relative"><div style="position:absolute;bottom:0;width:100%;text-align:center;background:rgba(0,0,0,.5);color:#fff;font-size:12px;padding:6px">Edit cover</div></div></div>
+<div style="display:flex;gap:8px;margin:10px 0"><span onclick="addTag('#')" style="background:#f0f0f0;padding:8px 12px;border-radius:8px;font-weight:700"># Hashtags</span><span onclick="addTag('@')" style="background:#f0f0f0;padding:8px 12px;border-radius:8px;font-weight:700">@ Mention</span></div>
+<div style="display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid #eee">📍 Location <span>›</span></div>
+<div style="display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid #eee">🌍 Everyone can view this post <span>›</span></div>
+<div style="display:flex;justify-content:space-between;padding:14px 0;border-top:1px solid #eee">⚙️ More options <span>›</span></div>
+<div style="position:absolute;bottom:12px;left:14px;right:14px;display:flex;gap:10px"><button onclick="saveDraft()" style="flex:1;padding:14px;border:none;border-radius:25px;background:#f0f0f0;font-weight:700">🗄️ Drafts</button><button onclick="doFinalPost()" style="flex:1;padding:14px;border:none;border-radius:25px;background:#fe2c55;color:#fff;font-weight:700">⬆️ Post</button></div>
+</div>
+</div>
+
+<script>
+let myMusic='Original sound', myFileData=null, myFileType='image', currentTab='foryou', isFollowing=false, camStream=null, recorder=null, recChunks=[], recTimer=null, recSec=0, pressTimer=null, isRecording=false, isLongPress=false, facing='user';
+let myVideos=JSON.parse(localStorage.getItem('myVideos')||'[]');
+let myLikes=JSON.parse(localStorage.getItem('myLikes')||'[]');
+let myComments=JSON.parse(localStorage.getItem('myComments')||'[]');
+let myGmail=localStorage.getItem('myGmail')||'';
 let liked=false;
-window.doLike=()=>{ liked=!liked; document.getElementById('likeCount').innerText=liked?'12.5K':'12.4K'; };
-window.openComment=()=>{ closeAll(); document.getElementById('commentSheet').classList.add('on'); loadComments(); };
-window.sendComment=async()=>{ let v=document.getElementById('cIn').value; if(!v) return; let u=auth.currentUser; await push(ref(db,'comments'),{ uid:u?u.uid:'guest', name:u?u.email.split('@')[0]:'Guest', text:v, time:Date.now() }); document.getElementById('cIn').value=''; loadComments(); };
-function loadComments(){ onValue(ref(db,'comments'),(s)=>{ let d=s.val(); let html=''; if(d) Object.values(d).slice(-20).forEach(c=>{ html+='<div class="row">🙂 <div><b>'+c.name+'</b><br>'+c.text+'</div></div>'; }); document.getElementById('cList').innerHTML=html||'<div class="row">কোনো কমেন্ট নাই, প্রথম কমেন্ট করো 😍</div>'; }); }
-window.doShare=()=>{ alert('লিংক কপি হইছে 🚗'); };
-window.doFollow=()=>{ let i=document.getElementById('followIcon'); i.innerText=i.innerText=='➕'?'✔️':'➕'; };
-// INBOX / CHAT / CALL - সহজভাবে alert দিয়া রিয়েল লিস্ট দেখাইবো, Chat ফটোর ডিজাইন পরের আপডেটে পুরা বসামু
-window.openInbox=()=>{ closeAll(); onValue(ref(db,'users'),(s)=>{ let d=s.val(); let h='Inbox 💬\n\n'; if(d) Object.values(d).slice(0,10).forEach(u=>{ h+=u.name+' - '+u.email+'\n'; }); alert(h+'\n\nএইখানে চাপ দিলে Chat খুলবো - পরের পর্বে ফটোর হুবহু Chat বসামু'); }); };
-window.openCall=()=>{ onValue(ref(db,'users'),(s)=>{ let d=s.val(); let h='Call 📞\n\n'; if(d) Object.values(d).slice(0,10).forEach(u=>{ h+=u.name+' - Online\n'; }); alert(h); }); };
-window.doVoiceCall=(n)=>{ alert(n+' রে Voice Call লাগাইতেছি 🎙️ Room: call_'+Date.now()); };
-window.doVideoCall=(n)=>{ alert(n+' রে Video Call লাগাইতেছি 📹 Room: video_'+Date.now()); };
-window.closeAll=()=>{ document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on')); };
-window.openUpload=()=>{ document.getElementById('uploadPage').style.display='block'; };
-window.closeUpload=()=>{ document.getElementById('uploadPage').style.display='none'; };
-</script></body></html>
+function saveAll(){ localStorage.setItem('myVideos',JSON.stringify(myVideos)); localStorage.setItem('myLikes',JSON.stringify(myLikes)); localStorage.setItem('myComments',JSON.stringify(myComments)); if(myGmail) localStorage.setItem('myGmail',myGmail); }
+function hideAll(){ document.getElementById('homePage').style.display='none'; document.querySelectorAll('.page').forEach(p=>p.style.display='none'); document.getElementById('uploadPage').style.display='none'; }
+function goHome(){ stopCam(); hideAll(); document.getElementById('homePage').style.display='block'; loadHomeVideo(); }
+function switchTab(tab){ currentTab=tab; document.getElementById('tabFollowing').className = tab=='following'?'on':''; document.getElementById('tabForYou').className = tab=='foryou'?'on':''; loadHomeVideo(); }
+function onProfileClick(){ if(!myGmail){ document.getElementById('loginModal').style.display='flex'; return; } openProfile(); }
+function closeLogin(){ document.getElementById('loginModal').style.display='none'; }
+function doGmailLogin(){ let g=document.getElementById('gmailInput').value.trim(); if(!g||!g.includes('@')) return alert('সঠিক Gmail দাও'); myGmail=g; saveAll(); closeLogin(); openProfile(); alert('Login হইছে ✅ '+g); }
+function doLogout(){ myGmail=''; localStorage.removeItem('myGmail'); goHome(); alert('Logout হইছে'); }
+function openProfile(){ stopCam(); hideAll(); document.getElementById('profilePage').style.display='block'; let name=myGmail.split('@')[0]; document.getElementById('pName').innerText='@'+name; document.getElementById('pTopName').innerText='@'+name; document.getElementById('pEmail').innerText=myGmail; document.getElementById('homeName').innerText='@'+name; document.getElementById('pLikes').innerText=myLikes.length; document.getElementById('pFollowers').innerText=isFollowing?1:0; renderProfile(); }
+function renderProfile(){ let box=document.getElementById('myVideos'); if(myVideos.length==0){ box.innerHTML=''; document.getElementById('noVideoText').style.display='block'; return; } document.getElementById('noVideoText').style.display='none'; box.innerHTML=myVideos.map(v=> v.type=='video' ? '<video src="'+v.file+'" style="width:100%;height:130px;object-fit:cover;border-radius:8px"></video>' : '<img src="'+v.file+'" style="width:100%;height:130px;object-fit:cover;border-radius:8px">').join(''); }
+function openSettings(){ hideAll(); document.getElementById('settingsPage').style.display='block'; }
+function backFromSettings(){ if(myGmail) openProfile(); else goHome(); }
+function openFriends(){ stopCam(); hideAll(); document.getElementById('friendsPage').style.display='block'; document.getElementById('friendsText').innerHTML = isFollowing ? '✅ তুমি 1 জনরে Follow করছো' : 'এখনো কাউরে Follow করো নাই<br>Follow করলে এইখানে আইবো'; }
+function openInbox(){ stopCam(); hideAll(); document.getElementById('inboxPage').style.display='block'; }
+
+// --- CAMERA AUTO OPEN ---
+async function startCam(){ try{ if(camStream) return; camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing},audio:true}); let v=document.getElementById('camView'); v.srcObject=camStream; document.getElementById('camMsg').innerText='ক্যামেরা চালু ✅ - চাপ দিলে ফটো, চাইপা ধরলে ভিডিও'; }catch(e){ document.getElementById('camMsg').innerText='ক্যামেরা খুলে নাই - Permission দাও, বা Gallery থেকে বাছো'; } }
+function stopCam(){ if(camStream){ camStream.getTracks().forEach(t=>t.stop()); camStream=null; } if(isRecording) stopVideo(); }
+async function switchCamera(){ facing=facing=='user'?'environment':'user'; if(camStream){ camStream.getTracks().forEach(t=>t.stop()); camStream=null; } startCam(); }
+function showCamMode(){ document.getElementById('upStep2').style.display='none'; document.getElementById('upStep1').style.display='block'; startCam(); }
+
+// --- SHUTTER: Click = Photo, Hold = Video ---
+let shutter=document.getElementById('shutter');
+shutter.addEventListener('pointerdown',()=>{ isLongPress=false; pressTimer=setTimeout(()=>{ isLongPress=true; startVideo(); },400); });
+shutter.addEventListener('pointerup',()=>{ clearTimeout(pressTimer); if(isLongPress){ stopVideo(); } else { takePhotoNow(); } });
+shutter.addEventListener('pointerleave',()=>{ clearTimeout(pressTimer); if(isLongPress) stopVideo(); });
+function takePhotoNow(){ let v=document.getElementById('camView'); if(!v.srcObject){ document.getElementById('camFile').click(); return; } let c=document.createElement('canvas'); c.width=v.videoWidth||640; c.height=v.videoHeight||480; c.getContext('2d').drawImage(v,0,0,c.width,c.height); myFileData=c.toDataURL('image/jpeg'); myFileType='image'; goToEdit(); }
+function startVideo(){ if(!camStream) return; recChunks=[]; recorder=new MediaRecorder(camStream); recorder.ondataavailable=e=>{ if(e.data.size>0) recChunks.push(e.data); }; recorder.onstop=()=>{ let blob=new Blob(recChunks,{type:'video/webm'}); let r=new FileReader(); r.onload=e=>{ myFileData=e.target.result; myFileType='video'; goToEdit(); }; r.readAsDataURL(blob); }; recorder.start(); isRecording=true; recSec=0; document.getElementById('recDot').style.display='block'; recTimer=setInterval(()=>{ recSec++; let m=String(Math.floor(recSec/60)).padStart(2,'0'); let s=String(recSec%60).padStart(2,'0'); document.getElementById('recDot').innerText='● REC '+m+':'+s; },1000); }
+function stopVideo(){ if(!isRecording) return; isRecording=false; clearInterval(recTimer); document.getElementById('recDot').style.display='none'; try{ recorder.stop(); }catch(e){} }
+function goToEdit(){ stopCam(); document.getElementById('upStep1').style.display='none'; document.getElementById('upStep3').style.display='block'; document.getElementById('editPreview').innerHTML = myFileType=='video' ? '<video src="'+myFileData+'" controls style="width:100%;height:100%;object-fit:cover"></video>' : '<img src="'+myFileData+'" style="width:100%;height:100%;object-fit:cover">'; document.getElementById('postPreview').innerHTML='<img src="'+myFileData+'" style="width:100%;height:100%;object-fit:cover"><div style="position:absolute;bottom:0;width:100%;text-align:center;background:rgba(0,0,0,.5);color:#fff;font-size:12px;padding:6px">Edit cover</div>'; document.getElementById('thumb1').src=myFileData; document.getElementById('thumb1').style.display='block'; }
+
+function openUpload(){ document.getElementById('uploadPage').style.display='block'; document.getElementById('upStep1').style.display='block'; document.getElementById('upStep2').style.display='none'; document.getElementById('upStep3').style.display='none'; document.getElementById('upStep4').style.display='none'; startCam(); }
+function closeUpload(){ stopCam(); document.getElementById('uploadPage').style.display='none'; goHome(); }
+function closeAll(){ document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on')); }
+function openSoundPicker(){ document.getElementById('soundPicker').style.display='block'; }
+function closeSoundPicker(){ document.getElementById('soundPicker').style.display='none'; }
+function chooseSound(n){ myMusic=n; document.getElementById('soundName').innerText=n; document.getElementById('soundName2').innerText=n; closeSoundPicker(); }
+function customSound(inp){ let f=inp.files[0]; if(f){ myMusic=f.name; document.getElementById('soundName').innerText=f.name; document.getElementById('soundName2').innerText=f.name; closeSoundPicker(); } }
+function setDur(el,t){ document.querySelectorAll('#upStep1 span').forEach(s=>{ s.style.background=''; s.style.color='#fff'; }); if(t=='PHOTO'){ el.style.background='#fff'; el.style.color='#000'; } else { el.style.background='#fff'; el.style.color='#000'; } }
+function takePhoto(){ document.getElementById('camFile').click(); }
+function openGallery(){ stopCam(); document.getElementById('upStep1').style.display='none'; document.getElementById('upStep2').style.display='block'; }
+function backToCam(){ document.getElementById('upStep2').style.display='none'; document.getElementById('upStep1').style.display='block'; startCam(); }
+function backToGallery(){ document.getElementById('upStep3').style.display='none'; document.getElementById('upStep2').style.display='block'; }
+function backToEdit(){ document.getElementById('upStep4').style.display='none'; document.getElementById('upStep3').style.display='block'; }
+function goToPost(){ document.getElementById('upStep3').style.display='none'; document.getElementById('upStep4').style.display='block'; }
+function addTag(t){ document.getElementById('finalDesc').value+=t; }
+function saveDraft(){ alert('Draft এ সেভ হইছে'); closeUpload(); }
+function afterPick(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=(e)=>{ myFileData=e.target.result; myFileType=f.type.startsWith('video')?'video':'image'; document.getElementById('galPreview').innerHTML = myFileType=='video' ? '<video src="'+myFileData+'" style="width:100%;height:100%;object-fit:cover"></video>' : '<img src="'+myFileData+'" style="width:100%;height:100%;object-fit:cover">'; goToEdit(); }; r.readAsDataURL(f); }
+function doFinalPost(){ let d=document.getElementById('finalDesc').value||'NoorTik Video'; if(!myFileData) return alert('আগে ফটো / ভিডিও বাছো'); myVideos.push({file:myFileData,type:myFileType,title:d,hashtags:'',music:myMusic}); saveAll(); closeUpload(); loadHomeVideo(); alert('Post হইছে ✅'); }
+function loadHomeVideo(){ if(currentTab=='following' && !isFollowing){ document.getElementById('mainBg').innerHTML='এখনো কাউরে Follow করো নাই<br>For You থেকে Follow করো'; document.getElementById('homeCap').innerText='Following খালি'; return; } if(myVideos.length==0){ document.getElementById('mainBg').innerHTML='কোনো ভিডিও নাই এখনো<br>নিচে + চাপ দিয়া Upload করো'; return; } let last=myVideos[myVideos.length-1]; document.getElementById('homeCap').innerText=last.title; document.getElementById('musicName').innerText=last.music; let bg=document.getElementById('mainBg'); if(last.type=='video'){ bg.innerHTML='<video src="'+last.file+'" controls autoplay loop style="width:100%;height:100%;object-fit:cover"></video>'; } else { bg.innerHTML='<img src="'+last.file+'" style="width:100%;height:100%;object-fit:cover">'; } }
+function doLike(){ liked=!liked; if(liked){ myLikes.push(1); } else { myLikes.pop(); } saveAll(); document.getElementById('likeCount').innerText=myLikes.length; }
+function openComment(){ closeAll(); document.getElementById('commentSheet').classList.add('on'); renderComments(); }
+function renderComments(){ document.getElementById('cList').innerHTML = myComments.length==0 ? '<div class="row">কোনো কমেন্ট নাই, প্রথম কমেন্ট করো</div>' : myComments.map(c=>'<div class="row">🙂 <div><b>you</b><br>'+c+'</div></div>').join(''); document.getElementById('cCount').innerText=myComments.length; }
+function sendComment(){ let v=document.getElementById('cIn').value; if(!v) return; myComments.push(v); saveAll(); document.getElementById('cIn').value=''; renderComments(); }
+function doShare(){ let s=parseInt(document.getElementById('shareCount').innerText||'0')+1; document.getElementById('shareCount').innerText=s; alert('Share হইছে ✅'); }
+function doFollow(){ isFollowing=!isFollowing; document.getElementById('followIcon').innerText=isFollowing?'✔️':'➕'; document.getElementById('pFollowers').innerText=isFollowing?1:0; alert(isFollowing?'Follow হইছে ✅':'Unfollow হইছে'); }
+loadHomeVideo(); renderComments(); document.getElementById('likeCount').innerText=myLikes.length;
+</script>
+</body></html>
