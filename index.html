@@ -11,6 +11,7 @@ h1{color:#E65100}
 input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #ddd;box-sizing:border-box;font-size:16px;margin-bottom:8px}
 .bigBtn{background:#7C4DFF;color:#fff;border:none;padding:15px;border-radius:25px;font-size:18px;font-weight:bold;width:100%;max-width:550px;cursor:pointer}
 .micBtn{background:#FF6D00;color:#fff;border:none;padding:14px;border-radius:25px;font-size:17px;font-weight:bold;width:100%;max-width:550px;cursor:pointer;margin-top:8px}
+.testBtn{background:#00C853;color:#fff;border:none;padding:12px;border-radius:20px;font-size:16px;font-weight:bold;width:100%;max-width:550px;cursor:pointer;margin-top:8px}
 .quick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:550px;margin:12px auto}
 .quick button{background:#fff;border:1px solid #FFD180;padding:10px 14px;border-radius:20px;cursor:pointer;font-size:14px;font-weight:bold}
 .result{background:#fff;padding:18px;border-radius:15px;max-width:550px;margin:15px auto;display:none;text-align:left}
@@ -20,15 +21,13 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #ddd;bo
 </head>
 <body>
 <h1>🤖 Gemini রোবট টিচার ✨</h1>
-<p>বাচ্চা যা চাইবো, Gemini ঐটাই বানাই দিবো!</p>
+<p>Key দেওয়া আছে, শুধু চাপ দাও!</p>
 
-<div class="box">
-<input type="password" id="geminiKey" placeholder="🔑 Gemini API Key এখানে দাও (AIza...)">
-<p style="font-size:12px;color:#888;margin:0">Google AI Studio থেকে ফ্রি Key পাইবা</p>
-</div>
+<button class="testBtn" onclick="testVoice()">🔊 আগে ভয়েস টেস্ট করো - চাপ দাও</button>
+<p id="voiceStatus" style="font-size:14px;color:#666">ভয়েস টেস্ট না করলে বুঝবা না</p>
 
 <button class="micBtn" onclick="startListening()">🎤 মুখে কও - আমি শুনতেছি</button>
-<p id="heardText" style="background:#fff;padding:10px;border-radius:10px;max-width:550px;margin:10px auto">যেমন: "আমারে বিড়ালের ছড়া শুনাও"</p>
+<p id="heardText" style="background:#fff;padding:10px;border-radius:10px;max-width:550px;margin:10px auto">যেমন: আমারে বিড়ালের ছড়া শুনাও</p>
 
 <div class="box">
 <select id="type">
@@ -37,7 +36,7 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #ddd;bo
 <option value="দোয়া">🤲 দোয়া চাই</option>
 <option value="গল্প">📚 গল্প চাই</option>
 </select>
-<input type="text" id="topic" placeholder="কী বিষয়ে? যেমন: বিড়াল, চাঁদ, মা...">
+<input type="text" id="topic" placeholder="কী বিষয়ে? যেমন: বিড়াল, চাঁদ...">
 <button class="bigBtn" onclick="askGemini()">✨ টিচারকে জিজ্ঞেস করো</button>
 </div>
 
@@ -46,7 +45,6 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #ddd;bo
 <button onclick="quickAsk('সুরা','সুরা ইখলাস')">📖 সুরা ইখলাস</button>
 <button onclick="quickAsk('দোয়া','ঘুমের দোয়া')">😴 ঘুমের দোয়া</button>
 <button onclick="quickAsk('ছড়া','বিড়াল')">🐱 বিড়ালের ছড়া</button>
-<button onclick="quickAsk('ছড়া','বৃষ্টি')">🌧️ বৃষ্টির ছড়া</button>
 </div>
 
 <div id="resultBox" class="result">
@@ -57,7 +55,22 @@ input,select{width:100%;padding:13px;border-radius:10px;border:1px solid #ddd;bo
 </div>
 
 <script>
+const GEMINI_KEY = "AIzaSyDlQZhB4b0r2D9KxnC7dmFNJdKjFO-T1hs";
 let currentText = "";
+speechSynthesis.onvoiceschanged = ()=>{ speechSynthesis.getVoices(); };
+
+function testVoice(){
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance("আসসালামু আলাইকুম, আমি তোমাদের রোবট টিচার। তুমি আমাকে শুনতে পাচ্ছো?");
+  u.lang = 'bn-BD'; u.rate = 0.9; u.pitch = 1.1;
+  const voices = speechSynthesis.getVoices();
+  const bn = voices.find(v=>v.lang.includes('bn')) || voices.find(v=>v.lang.includes('hi')) || voices[0];
+  if(bn) u.voice = bn;
+  document.getElementById('voiceStatus').innerText = "🔊 বাজতেছে... শুনতে পাচ্ছো ভাই?";
+  u.onend = ()=>{ document.getElementById('voiceStatus').innerText = "✅ ভয়েস ঠিক আছে!"; };
+  speechSynthesis.speak(u);
+}
+
 function quickAsk(type, topic){
   document.getElementById('type').value = type;
   document.getElementById('topic').value = topic;
@@ -65,34 +78,25 @@ function quickAsk(type, topic){
 }
 
 async function askGemini(){
-  const key = document.getElementById(AIzaSyDlQZhB4b0r2D9KxnC7dmFNJdKjFO-T1hs).value.trim();
   const type = document.getElementById('type').value;
   const topic = document.getElementById('topic').value.trim() || "বাচ্চাদের জন্য মজার";
-  if(!key){ alert("ভাই আগে উপরে Gemini Key দাও!"); return; }
-
   const box = document.getElementById('resultBox');
   box.style.display = 'block';
   document.getElementById('title').innerText = "✨ টিচার ভাবতেছে...";
   document.getElementById('showText').innerText = "একটু দাঁড়াও, Gemini লিখতেছে...";
-  document.getElementById('status').innerText = "";
-
-  const prompt = `তুমি বাচ্চাদের (৩-৮ বছর) জন্য একজন মিষ্টি বাংলা টিচার। আমাকে "${topic}" বিষয়ে একটা ${type} লিখে দাও। শর্ত: ১) একদম সহজ বাংলা, ছোট ছোট লাইন ২) ৬-৮ লাইনের বেশি না ৩) শুধু ${type} টাই দাও, বাড়তি কথা লিখবা না ৪) সুরা/দোয়া হইলে বাংলা উচ্চারণ সহ দাও।`;
-
+  const prompt = `তুমি বাচ্চাদের বাংলা টিচার। "${topic}" বিষয়ে একটা ${type} লিখে দাও। ৬-৮ লাইন, সহজ বাংলা, শুধু ${type} টাই দাও।`;
   try{
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${key}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_KEY}`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
     });
     const data = await res.json();
-    if(data.error){ document.getElementById('showText').innerText = "Key ভুল মনে হচ্ছে ভাই: " + data.error.message; return; }
+    if(data.error){ document.getElementById('showText').innerText = "Key সমস্যা: " + data.error.message; return; }
     currentText = data.candidates[0].content.parts[0].text;
     document.getElementById('title').innerText = topic + " - " + type;
     document.getElementById('showText').innerText = currentText;
     speakAgain();
-  }catch(e){
-    document.getElementById('showText').innerText = "ইন্টারনেট সমস্যা ভাই: " + e.message;
-  }
+  }catch(e){ document.getElementById('showText').innerText = "ইন্টারনেট সমস্যা: " + e.message; }
 }
 
 function speakAgain(){
@@ -101,10 +105,9 @@ function speakAgain(){
   const u = new SpeechSynthesisUtterance(currentText);
   u.lang = 'bn-BD'; u.rate = 0.85; u.pitch = 1.1;
   const voices = speechSynthesis.getVoices();
-  const bn = voices.find(v=>v.lang.includes('bn')||v.lang.includes('hi'));
+  const bn = voices.find(v=>v.lang.includes('bn')) || voices.find(v=>v.lang.includes('hi')) || voices[0];
   if(bn) u.voice = bn;
-  document.getElementById('status').innerText = "🤖 রোবট টিচার বলতেছে...";
-  u.onend = ()=>{ document.getElementById('status').innerText = "✅ হইছে!"; };
+  document.getElementById('status').innerText = "🤖 রোবট বলতেছে... ফোনের সাউন্ড বাড়াও";
   speechSynthesis.speak(u);
 }
 
@@ -112,19 +115,18 @@ function startListening(){
   const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(!Speech){ alert("Chrome দিয়ে খোলো ভাই"); return; }
   const rec = new Speech(); rec.lang='bn-BD';
-  document.getElementById('heardText').innerText = "🎧 শুনতেছি... কও...";
+  document.getElementById('heardText').innerText = "🎧 শুনতেছি... কও... মাইক Allow করো";
   rec.start();
   rec.onresult = (e)=>{
     const bolse = e.results[0][0].transcript;
     document.getElementById('heardText').innerText = "তুমি কইছো: " + bolse;
-    // মুখে কইলেই Gemini কে পাঠাই দিবো
     document.getElementById('topic').value = bolse;
-    // যদি সুরা/দোয়া শব্দ থাকে তাইলে ঐটা সিলেক্ট করবো
     if(bolse.includes("সুরা")) document.getElementById('type').value = "সুরা";
     else if(bolse.includes("দোয়া")) document.getElementById('type').value = "দোয়া";
     else document.getElementById('type').value = "ছড়া";
     askGemini();
   };
+  rec.onerror = ()=>{ document.getElementById('heardText').innerText = "❌ মাইক Allow করো নাই ভাই, উপরে Allow চাপ দাও"; };
 }
 </script>
 </body>
